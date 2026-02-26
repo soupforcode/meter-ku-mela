@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align:center; padding:4rem 1rem;">
+    <h2 style="font-size:2.5rem; margin-bottom:1rem;">Django Starter Kit</h2>
+    <p style="font-size:1.125rem; color:#555; max-width:600px; margin:0 auto 2rem;">
+        A minimal, production-ready Django starter with split settings,
+        WhiteNoise static files, and Render.com CI/CD deployment.
+    </p>
+    <div style="display:inline-flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+        <a href="/admin/" style="padding:0.75rem 1.5rem; background:#1a1a2e; color:#fff; text-decoration:none; border-radius:6px; font-weight:500;">Admin Panel</a>
+        <a href="/health/" style="padding:0.75rem 1.5rem; background:#fff; color:#1a1a2e; text-decoration:none; border-radius:6px; font-weight:500; border:1px solid #ddd;">Health Check</a>
+    </div>
+</div>
+{% endblock %}

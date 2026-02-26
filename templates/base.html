@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django Starter Kit{% endblock %}</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #f0f0f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        header {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { font-size: 1.25rem; font-weight: 600; }
+        header a { color: #fff; text-decoration: none; }
+        nav { display: flex; gap: 1rem; align-items: center; font-size: 0.9rem; }
+        nav a { opacity: 0.85; transition: opacity 0.15s; }
+        nav a:hover { opacity: 1; }
+        nav .user-greeting { opacity: 0.7; font-size: 0.85rem; }
+        main { flex: 1; padding: 2rem; max-width: 960px; margin: 0 auto; width: 100%; }
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #666;
+            font-size: 0.875rem;
+        }
+        .form-card {
+            max-width: 420px;
+            margin: 3rem auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .form-card h2 { margin-bottom: 1.5rem; text-align: center; }
+        .form-card label { display: block; font-weight: 500; margin-bottom: 0.25rem; font-size: 0.9rem; }
+        .form-card input[type="text"],
+        .form-card input[type="email"],
+        .form-card input[type="password"] {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .form-card button {
+            width: 100%;
+            padding: 0.7rem;
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .form-card button:hover { background: #16213e; }
+        .form-card .form-footer { text-align: center; margin-top: 1rem; font-size: 0.9rem; }
+        .form-card .form-footer a { color: #1a1a2e; font-weight: 500; }
+        .form-card .helptext { font-size: 0.8rem; color: #888; margin-top: -0.75rem; margin-bottom: 1rem; }
+        .form-card .errorlist { color: #c0392b; font-size: 0.85rem; list-style: none; margin-bottom: 1rem; }
+        .messages { max-width: 960px; margin: 1rem auto 0; padding: 0 2rem; }
+        .messages li {
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            list-style: none;
+        }
+        .messages .success { background: #d4edda; color: #155724; }
+        .messages .error { background: #f8d7da; color: #721c24; }
+        .messages .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'core:home' %}">{% block header_title %}Django Starter Kit{% endblock %}</a></h1>
+        <nav>
+            {% if user.is_authenticated %}
+                <span class="user-greeting">{{ user.username }}</span>
+                <a href="{% url 'accounts:logout' %}">Log out</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}">Log in</a>
+                <a href="{% url 'accounts:signup' %}">Sign up</a>
+            {% endif %}
+        </nav>
+    </header>
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        {% block footer %}Built with Django{% endblock %}
+    </footer>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
