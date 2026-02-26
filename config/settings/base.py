@@ -15,6 +15,7 @@ INSTALLED_APPS = [
     # Local
     "apps.accounts",
     "apps.core",
+    "apps.tcesavari",
 ]
 
 AUTH_USER_MODEL = "accounts.User"
@@ -62,7 +63,7 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = "en-us"
-TIME_ZONE = "UTC"
+TIME_ZONE = "Asia/Kolkata"
 USE_I18N = True
 USE_TZ = True
 

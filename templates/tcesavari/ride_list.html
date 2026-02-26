@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Rides — TCE Savari{% endblock %}
+
+{% block content %}
+<div class="feed-header">
+    <div>
+        <h2 class="page-title">Upcoming Rides</h2>
+        <p class="page-subtitle">Active departures from TCE campus</p>
+    </div>
+    {% if user.is_authenticated %}
+    <a href="{% url 'tcesavari:ride_create' %}" class="btn btn-primary">+ Offer a Ride</a>
+    {% endif %}
+</div>
+
+{% if rides %}
+<div class="ride-grid">
+    {% for ride in rides %}
+    <div class="ride-card">
+        <div class="ride-destination">{{ ride.destination }}</div>
+        <div class="ride-meta-grid">
+            <div class="ride-meta-item">
+                <span class="meta-label">Departure</span>
+                <span class="meta-value">{{ ride.departure_time|date:"M d, g:i A" }}</span>
+            </div>
+            <div class="ride-meta-item">
+                <span class="meta-label">Seats</span>
+                <span class="meta-value">{{ ride.seats_available }}</span>
+            </div>
+        </div>
+        <div class="ride-footer">
+            <span class="ride-host">{{ ride.host.username }}</span>
+            <span class="ride-contact">{{ ride.contact_info }}</span>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>No upcoming rides.</p>
+    {% if user.is_authenticated %}
+    <a href="{% url 'tcesavari:ride_create' %}" class="btn btn-primary">Be the first to offer</a>
+    {% else %}
+    <p class="empty-hint"><a href="{% url 'accounts:login' %}">Log in</a> to post a ride.</p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}

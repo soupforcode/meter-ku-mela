@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}My Rides — TCE Savari{% endblock %}
+
+{% block content %}
+<div class="feed-header">
+    <div>
+        <h2 class="page-title">My Rides</h2>
+        <p class="page-subtitle">Rides you've offered</p>
+    </div>
+    <a href="{% url 'tcesavari:ride_create' %}" class="btn btn-primary">+ Offer a Ride</a>
+</div>
+
+{% if rides %}
+<div class="ride-grid">
+    {% for ride in rides %}
+    <div class="ride-card">
+        <div class="ride-destination">{{ ride.destination }}</div>
+        <div class="ride-meta-grid">
+            <div class="ride-meta-item">
+                <span class="meta-label">Departure</span>
+                <span class="meta-value">{{ ride.departure_time|date:"M d, g:i A" }}</span>
+            </div>
+            <div class="ride-meta-item">
+                <span class="meta-label">Seats</span>
+                <span class="meta-value">{{ ride.seats_available }}</span>
+            </div>
+        </div>
+        <div class="ride-footer">
+            <span class="ride-contact">{{ ride.contact_info }}</span>
+            <form method="post" action="{% url 'tcesavari:ride_delete' ride.pk %}" class="delete-form">
+                {% csrf_token %}
+                <button type="submit" class="btn-delete" onclick="return confirm('Remove this ride?')">Remove</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <p>You haven't offered any rides yet.</p>
+    <a href="{% url 'tcesavari:ride_create' %}" class="btn btn-primary">Offer your first ride</a>
+</div>
+{% endif %}
+{% endblock %}

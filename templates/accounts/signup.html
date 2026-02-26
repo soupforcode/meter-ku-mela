@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Sign up{% endblock %}
+{% block title %}Sign up — TCE Savari{% endblock %}
 
 {% block content %}
 <div class="form-card">
     <h2>Sign up</h2>
-    <form method="post">
+    <form method="post" novalidate>
         {% csrf_token %}
         {% for field in form %}
-        <div>
+        <div class="field-group">
             <label for="{{ field.id_for_label }}">{{ field.label }}</label>
             {{ field }}
             {% if field.help_text %}<p class="helptext">{{ field.help_text }}</p>{% endif %}
